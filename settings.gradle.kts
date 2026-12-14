@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "BattleRoyale50"
+rootProject.name = "FireFree"
 
 include(":app")

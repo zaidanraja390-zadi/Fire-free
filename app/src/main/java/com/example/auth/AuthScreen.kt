@@ -131,7 +131,7 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
         Spacer(modifier = Modifier.height(14.dp))
 
         Text(
-          text = "BATTLE ROYALE 50",
+          text = "FIRE FREE",
           style = MaterialTheme.typography.displayLarge,
           color = MaterialTheme.colorScheme.onBackground,
           fontWeight = FontWeight.Bold
