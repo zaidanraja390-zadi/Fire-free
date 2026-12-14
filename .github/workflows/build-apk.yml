@@ -216,7 +216,7 @@ jobs:
           rm -f "$NOTES_FILE"
 
       - name: Report APK download result
-        if: always()
+        if: ${{ !cancelled() && steps.upload_artifact.outcome == 'success' && steps.prepare_release_asset.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
