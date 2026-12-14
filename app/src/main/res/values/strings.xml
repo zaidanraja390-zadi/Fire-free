@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">BattleRoyale50</string>
+    <string name="auth_tagline">50-PLAYER TACTICAL ISLAND SURVIVAL</string>
+    <string name="auth_subtitle">Drop from the transport, gear up across Kairos Island, switch TPS/FPS on the fly, and outlast 49 rivals.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="deploy_match">DEPLOY TO KAIROS</string>
+    <string name="quick_matchmake">QUICK MATCH (50P)</string>
+    <string name="create_squad_room">CREATE ROOM</string>
+    <string name="join_by_code">JOIN BY CODE</string>
+    <string name="leave_room">LEAVE SQUAD</string>
+    <string name="start_airdrop">LAUNCH AIRDROP</string>
+    <string name="sign_out">SIGN OUT</string>
+    <string name="error_invalid_callsign">Callsign must be 3–24 characters.</string>
+    <string name="error_invalid_code">Enter a 4–12 character room code.</string>
+</resources>

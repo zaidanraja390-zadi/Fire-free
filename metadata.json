@@ -1,0 +1,6 @@
+{
+  "name": "BattleRoyale50",
+  "description": "3D tactical 50-player Battle Royale shooter for Android with TPS/FPS switching, parachute drop, shrinking safe zone, vehicles, skins, and online squad matchmaking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

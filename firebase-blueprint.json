@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player progression, loadout, graphics optimization tier, and competitive stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "callsign": { "type": "string", "description": "Player tactical callsign (3-24 chars)" },
+        "selectedSkin": { "type": "string", "enum": ["VANGUARD", "SPECTRE", "VALKYRIE"] },
+        "unlockedSkins": { "type": "array", "description": "Unlocked character skin IDs" },
+        "preferredMode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "graphicsTier": { "type": "string", "enum": ["ULTRA", "HIGH", "BALANCED"] },
+        "rankPoints": { "type": "integer", "description": "Competitive ranking points" },
+        "coins": { "type": "integer", "description": "In-game reward currency" },
+        "wins": { "type": "integer", "description": "Total Booyah/Victory royale wins" },
+        "kills": { "type": "integer", "description": "Total eliminations" },
+        "matchesPlayed": { "type": "integer", "description": "Total matches completed" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "callsign",
+        "selectedSkin",
+        "unlockedSkins",
+        "preferredMode",
+        "graphicsTier",
+        "rankPoints",
+        "coins",
+        "wins",
+        "kills",
+        "matchesPlayed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public competitive ranking record without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "callsign": { "type": "string", "description": "Public callsign" },
+        "selectedSkin": { "type": "string", "enum": ["VANGUARD", "SPECTRE", "VALKYRIE"] },
+        "season": { "type": "string", "description": "Active competitive season key (S1)" },
+        "rankPoints": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "callsign",
+        "selectedSkin",
+        "season",
+        "rankPoints",
+        "wins",
+        "kills",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "50-player online matchmaking and squad lobby room.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "description": "Host Firebase Auth UID" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "mapName": { "type": "string" },
+        "status": { "type": "string", "enum": ["WAITING", "AIRDROP", "ACTIVE", "FINISHED"] },
+        "joinCode": { "type": "string" },
+        "maxPlayers": { "type": "integer" },
+        "humanCount": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "zonePhase": { "type": "integer" },
+        "zoneRadius": { "type": "number" },
+        "winnerUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "hostId",
+        "mode",
+        "mapName",
+        "status",
+        "joinCode",
+        "maxPlayers",
+        "humanCount",
+        "memberUids",
+        "zonePhase",
+        "zoneRadius",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchCombatant": {
+      "title": "MatchCombatant",
+      "description": "Per-player synced state inside a BattleRoyale50 match room.",
+      "type": "object",
+      "properties": {
+        "playerId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "callsign": { "type": "string" },
+        "skin": { "type": "string", "enum": ["VANGUARD", "SPECTRE", "VALKYRIE"] },
+        "squadSlot": { "type": "integer" },
+        "posX": { "type": "number" },
+        "posY": { "type": "number" },
+        "posZ": { "type": "number" },
+        "yawDeg": { "type": "number" },
+        "health": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "weaponId": { "type": "string" },
+        "alive": { "type": "boolean" },
+        "micActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "playerId",
+        "roomId",
+        "callsign",
+        "skin",
+        "squadSlot",
+        "posX",
+        "posY",
+        "posZ",
+        "yawDeg",
+        "health",
+        "kills",
+        "weaponId",
+        "alive",
+        "micActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Personal match history and rewards entry under user subcollection.",
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "placement": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "damageDealt": { "type": "integer" },
+        "survivalSeconds": { "type": "integer" },
+        "coinsEarned": { "type": "integer" },
+        "rpDelta": { "type": "integer" },
+        "skinUsed": { "type": "string", "enum": ["VANGUARD", "SPECTRE", "VALKYRIE"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "mode",
+        "placement",
+        "kills",
+        "damageDealt",
+        "survivalSeconds",
+        "coinsEarned",
+        "rpDelta",
+        "skinUsed",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only player profile, skins, graphics settings, and stats."
+    },
+    "/users/{userId}/match_history/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Owner-only personal Battle Royale match history and reward ledger."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public season ranking entries keyed by userId."
+    },
+    "/match_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MatchRoom" },
+      "description": "50-player matchmaking rooms and safe-zone/match state."
+    },
+    "/match_rooms/{roomId}/combatants/{combatantId}": {
+      "schema": { "$ref": "#/entities/MatchCombatant" },
+      "description": "Live synced player states inside a match room."
+    }
+  }
+}
